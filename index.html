@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Estratégico: Centro Logístico Integrado</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004AAD; /* Azul Corporativo */
+            --secondary: #00BFFF; /* Azul Claro */
+            --background: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+        }
+        .section-title {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 1rem;
+            font-weight: 700;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .data-table th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .data-table tbody tr:hover {
+            background-color: #eff6ff;
+        }
+        /* Estilos específicos para o Diagrama de Planta Baixa do Armazém (800m² Térreo) */
+        .warehouse-diagram {
+            width: 100%;
+            height: 400px;
+            background-color: #f1f5f9;
+            border: 2px solid #374151;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+        }
+        .ground-floor-800 {
+            display: flex;
+            flex-grow: 1;
+        }
+        .dg-area-new {
+            width: 12.5%; /* 100m² */
+            background-color: #ef4444;
+            border-right: 2px solid #374151;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 5px;
+        }
+        .operational-area-new {
+            width: 75%; /* 600m² */
+            background-color: #e2e8f0;
+            position: relative;
+        }
+        .support-area-new {
+            width: 12.5%; /* 100m² */
+            background-color: #a5b4fc;
+            position: relative;
+            border-left: 2px solid #374151;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .operational-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .docas-area {
+            height: 60px;
+            background-color: #1f2937;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 1rem;
+        }
+        .doca {
+            width: 60px;
+            height: 40px;
+            background-color: #fca5a5;
+            border: 1px solid #991b1b;
+            margin-left: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #991b1b;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+        /* Estilos específicos para o Diagrama de Planta Baixa do Escritório (200m²) */
+        .office-diagram-200 {
+            width: 100%;
+            height: 200px;
+            background-color: #ffffff;
+            border: 2px solid #374151;
+            position: relative;
+            display: flex;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        .office-area {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        .office-reception {
+            width: 12.5%; /* ~25m² */
+            background-color: #bfdbfe;
+            border-right: 1px dashed #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-align: center;
+            color: #1e40af;
+        }
+        .office-open-space {
+            width: 50%; /* ~100m² */
+            background-color: #e0f2f1;
+            position: relative;
+            border-right: 1px dashed #374151;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #047857;
+        }
+        .office-support {
+            width: 37.5%; /* ~75m² */
+            display: flex;
+            flex-direction: column;
+        }
+        .room-manager {
+            height: 50%;
+            background-color: #93c5fd;
+            border-bottom: 1px dashed #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-align: center;
+            color: #1e40af;
+        }
+        .room-toilets-copa {
+            height: 50%;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            font-size: 0.5rem;
+            font-weight: 600;
+            color: #475569;
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header Principal e Proposta de Valor -->
+    <header class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <p class="text-sm font-light uppercase tracking-widest text-[color:var(--secondary)] mb-2"> Data: Outubro 2025</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">
+                PROJETO ESTRATÉGICO: CENTRO LOGÍSTICO INTEGRADO
+            </h1>
+            <p class="text-xl font-light opacity-80 mb-6">
+                Armazém Geral + Operação Courier Nacional em São José dos Campos (SJC) ou região.
+            </p>
+            <div class="mt-8 bg-white text-gray-900 p-6 rounded-lg card-shadow border-t-4 border-[color:var(--secondary)]">
+                <h2 class="text-2xl font-semibold mb-3 text-[color:var(--primary)]">RESUMO</h2>
+                <p class="text-lg">
+                    Este projeto visa criar um **Centro Logístico Integrado** em São José dos Campos ou região, transformando o agenciamento de cargas em um Provedor Logístico 4PL. O plano é dividido em duas fases sinérgicas, com um horizonte de implantação de 36 meses. SJC é o *hub* estratégico perfeito, no eixo Rio-São Paulo, otimizando o acesso a Dutra, Aeroporto SJK, GRU e Santos.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-4 text-center text-sm font-semibold">
+                    <span class="p-2 bg-gray-100 rounded-lg">FASE 1: Armazém Geral (Anos 1-2)</span>
+                    <span class="p-2 bg-gray-100 rounded-lg">FASE 2: Courier Nacional (Ano 3)</span>
+                    <span class="p-2 bg-gray-100 rounded-lg">Investimento Total: R$ 5.152.500</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção de Estrutura e Layout (1000m² Totais) -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title text-3xl mb-10">1. Estrutura e Layout Físico (1.000 m² Construídos)</h2>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Coluna 1: Diagramas da Planta Baixa -->
+                <div class="lg:col-span-2 p-4 bg-white rounded-lg card-shadow">
+                    
+                    <!-- Diagrama do Armazém Térreo (800m²) -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Planta Baixa Simplificada - Pavimento Térreo (800 m²)</h3>
+                    <div class="warehouse-diagram">
+                        
+                        <!-- Andar Térreo (800m²) -->
+                        <div class="ground-floor-800">
+                            <!-- Área DG (100m²) -->
+                            <div class="dg-area-new">
+                                ZONA DG - CARGAS PERIGOSAS (100 m²)
+                                <span class="absolute top-1 left-1 text-xs font-normal">Sistemas Especiais e Sprinklers</span>
+                            </div>
+                            <!-- Área Operacional (600m²) -->
+                            <div class="operational-area-new">
+                                <span class="operational-label">ÁREA ARMAZENAGEM GERAL (600 m²)</span>
+                                <div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 text-sm text-gray-700">600 Posições Pallet | Picking e Expedição</div>
+                            </div>
+                            <!-- Área Apoio/Admin Térreo (100m²) -->
+                            <div class="support-area-new">
+                                ÁREA APOIO TÉRREO (100 m²)
+                                <div class="mt-2 text-xs font-normal text-center">Vestiários, Refeitório, Recepção de Cargas</div>
+                            </div>
+                        </div>
+
+                        <!-- Área de Docas -->
+                        <div class="docas-area">
+                            <span class="text-xs font-light mr-4 opacity-80">Portões de Acesso: 2 Docas Niveladoras</span>
+                            <div class="doca">DOCA 1</div>
+                            <div class="doca">DOCA 2</div>
+                        </div>
+                    </div>
+
+                    <!-- Diagrama do Escritório Superior (200m²) -->
+                    <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4 text-center">Planta Baixa Simplificada - Escritório Superior (200 m²)</h3>
+                    <div class="office-diagram-200">
+                        <div class="office-area">
+                            <div class="office-reception">
+                                RECEPÇÃO E ESPERA
+                                <span class="absolute bottom-1">~25 m²</span>
+                            </div>
+                            <div class="office-open-space">
+                                ÁREA DE TRABALHO ABERTA (OPERAÇÕES E COMERCIAL)
+                                <span class="absolute bottom-1">~100 m² | 12+ Estações de Trabalho</span>
+                            </div>
+                            <div class="office-support">
+                                <div class="room-manager">
+                                    SALA GERENCIAL / REUNIÕES (2 SALAS)
+                                    <span class="absolute top-1 right-1 text-xs font-normal">~50 m²</span>
+                                </div>
+                                <div class="room-toilets-copa">
+                                    <div class="w-1/2 text-center">TOALETES/COPA</div>
+                                    <div class="w-1/2 text-center">SALA DE TI/ARQUIVO</div>
+                                    <span class="absolute bottom-1 right-1 text-xs font-normal">~25 m²</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Coluna 2: Especificações Técnicas -->
+                <div class="space-y-6 lg:col-span-1">
+                    <div class="p-6 bg-white rounded-lg card-shadow">
+                        <h3 class="text-xl font-semibold text-[color:var(--primary)] mb-4">Características Técnicas</h3>
+                        <ul class="text-gray-700 space-y-3">
+                            <li class="flex items-center"><span class="font-bold w-1/3">Área Total:</span> 1.000 m²</li>
+                            <li class="flex items-center"><span class="font-bold w-1/3">DG:</span> 100 m² Segregados</li>
+                            <li class="flex items-center"><span class="font-bold w-1/3">Pé Direito:</span> 8 Metros</li>
+                            <li class="flex items-center"><span class="font-bold w-1/3">Piso:</span> 5 ton/m² (Mínimo)</li>
+                            <li class="flex items-center"><span class="font-bold w-1/3">Cobertura:</span> Telhas Termoacústicas</li>
+                            <li class="flex items-center"><span class="font-bold w-1/3">Segurança:</span> Sprinklers, CFTV (16 câmeras)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Análise Financeira (CAPEX) -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title text-3xl mb-10">2. Investimento Inicial (CAPEX) - Fase 1</h2>
+
+            <div class="space-y-8">
+                
+                <!-- Tabela A: Construção Civil -->
+                <div class="bg-white p-6 rounded-lg card-shadow">
+                    <h3 class="text-2xl font-semibold text-red-700 mb-4">A) Construção Civil e Infraestrutura</h3>
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full whitespace-nowrap">
+                            <thead>
+                                <tr>
+                                    <th class="w-1/2">Item</th>
+                                    <th>Especificação</th>
+                                    <th class="text-right">Total (R$)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Terreno/Locação (1 ano)</td><td>1.500m² ou locação inicial</td><td class="text-right">R$ 180.000</td></tr>
+                                <tr><td>Construção do Galpão (800m²)</td><td>Estrutura metálica padrão logístico</td><td class="text-right">R$ 960.000</td></tr>
+                                <tr><td>Área DG Segregada (100m²)</td><td>Sistemas de segurança e contenção</td><td class="text-right">R$ 250.000</td></tr>
+                                <tr><td>Escritório Superior (200m²)</td><td>Acabamento médio/alto</td><td class="text-right">R$ 360.000</td></tr>
+                                <tr><td>Infraestrutura Externa</td><td>Pátio, drenagem, paisagismo</td><td class="text-right">R$ 120.000</td></tr>
+                                <tr><td>Sistema Contra Incêndio</td><td>Sprinklers, hidrantes, extintores</td><td class="text-right">R$ 180.000</td></tr>
+                                <tr><td>Instalações Elétricas (Padrão Trifásico)</td><td>Iluminação LED Industrial</td><td class="text-right">R$ 95.000</td></tr>
+                                <tr class="font-bold bg-blue-50">
+                                    <td colspan="2" class="text-lg">SUBTOTAL CONSTRUÇÃO:</td>
+                                    <td class="text-right text-lg">R$ 2.145.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela B & C: Equipamentos e Licenças -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-2xl font-semibold text-red-700 mb-4">B) Equipamentos e Tecnologia</h3>
+                        <div class="overflow-x-auto">
+                            <table class="data-table w-full whitespace-nowrap text-sm">
+                                <thead>
+                                    <tr><th>Item</th><th>Qtd.</th><th class="text-right">Total (R$)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Empilhadeira elétrica</td><td>2</td><td class="text-right">R$ 170.000</td></tr>
+                                    <tr><td>Paleteira/Transpaleteira (elétrica/manual)</td><td>5</td><td class="text-right">R$ 46.500</td></tr>
+                                    <tr><td>Porta-Pallets (600 posições)</td><td>1</td><td class="text-right">R$ 270.000</td></tr>
+                                    <tr><td>Sistema WMS (Software/Implantação)</td><td>1</td><td class="text-right">R$ 80.000</td></tr>
+                                    <tr><td>CFTV (16 câmeras) + Alarme</td><td>1</td><td class="text-right">R$ 45.000</td></tr>
+                                    <tr><td>Computadores/TI (8 estações)</td><td>1</td><td class="text-right">R$ 36.000</td></tr>
+                                    <tr><td>Coletores RF (WMS)</td><td>4</td><td class="text-right">R$ 11.200</td></tr>
+                                    <tr><td>Balanças Industriais</td><td>2</td><td class="text-right">R$ 24.000</td></tr>
+                                    <tr><td>EPI, Sinalização DG</td><td>1</td><td class="text-right">R$ 35.000</td></tr>
+                                    <tr class="font-bold bg-blue-50">
+                                        <td colspan="2" class="text-lg">SUBTOTAL EQUIPAMENTOS:</td>
+                                        <td class="text-right text-lg">R$ 717.700</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg card-shadow">
+                        <h3 class="text-2xl font-semibold text-red-700 mb-4">C) Licenças e Regularizações</h3>
+                        <div class="overflow-x-auto">
+                            <table class="data-table w-full whitespace-nowrap text-sm">
+                                <thead>
+                                    <tr><th>Item</th><th>Descrição</th><th class="text-right">Valor (R$)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Licença Ambiental CETESB</td><td>Operação DG</td><td class="text-right">R$ 45.000</td></tr>
+                                    <tr><td>Alvará de Funcionamento (SJC)</td><td>Prefeitura</td><td class="text-right">R$ 8.500</td></tr>
+                                    <tr><td>AVCB</td><td>Corpo de Bombeiros (Projeto Incêndio)</td><td class="text-right">R$ 28.000</td></tr>
+                                    <tr><td>Registro ANTT</td><td>Armazém Geral</td><td class="text-right">R$ 12.000</td></tr>
+                                    <tr><td>Laudo de Vistoria Técnica</td><td>Engenharia e Segurança</td><td class="text-right">R$ 15.000</td></tr>
+                                    <tr><td>Seguros Iniciais (1 ano)</td><td>Patrimonial + Responsabilidade Civil</td><td class="text-right">R$ 85.000</td></tr>
+                                    <tr class="font-bold bg-blue-50">
+                                        <td colspan="2" class="text-lg">SUBTOTAL LICENÇAS (CAPEX):</td>
+                                        <td class="text-right text-lg">R$ 193.500</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo CAPEX -->
+                <div class="p-6 bg-red-50 rounded-lg card-shadow border-t-4 border-red-500">
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-extrabold text-gray-900">INVESTIMENTO TOTAL FASE 1 (CAPEX + 6 MESES CAPITAL DE GIRO)</span>
+                        <span class="text-4xl font-extrabold text-red-700">R$ 3.166.000</span>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-600">Este valor cobre a construção, toda a infraestrutura e o capital de giro inicial para 6 meses de operação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Análise Operacional e Financeira (OPEX) -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title text-3xl mb-10">3. Operação e Projeções Financeiras - Fase 1 (Anos 1-2)</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <!-- Estrutura Operacional -->
+                <div class="bg-white p-6 rounded-lg card-shadow">
+                    <h3 class="text-2xl font-semibold text-[color:var(--primary)] mb-4">A) Estrutura Operacional (5 Funcionários)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full whitespace-nowrap text-sm">
+                            <thead>
+                                <tr><th>Cargo</th><th>Qtd.</th><th>Salário Base (R$)</th><th class="text-right">Total Mensal (R$)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Gerente Operacional</td><td>1</td><td>7.500</td><td class="text-right">13.500 (c/ encargos)</td></tr>
+                                <tr><td>Supervisor de Armazém</td><td>1</td><td>4.500</td><td class="text-right">8.100 (c/ encargos)</td></tr>
+                                <tr><td>Operador de Empilhadeira</td><td>2</td><td>3.200</td><td class="text-right">11.520 (c/ encargos)</td></tr>
+                                <tr><td>Auxiliar Logístico</td><td>1</td><td>2.400</td><td class="text-right">4.320 (c/ encargos)</td></tr>
+                                <tr class="font-bold bg-gray-50">
+                                    <td colspan="3">CUSTO TOTAL FOLHA (MENSAL):</td>
+                                    <td class="text-right">R$ 37.440</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500">*Encargos estimados em 80% sobre o salário base.</p>
+                </div>
+
+                <!-- Custos Operacionais Mensais (OPEX) -->
+                <div class="bg-white p-6 rounded-lg card-shadow">
+                    <h3 class="text-2xl font-semibold text-yellow-700 mb-4">B) Custos Operacionais (OPEX Mensal)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="data-table w-full whitespace-nowrap text-sm">
+                            <thead>
+                                <tr><th>Categoria</th><th class="text-right">Valor Mensal (R$)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Folha de pagamento (total)</td><td class="text-right">37.440</td></tr>
+                                <tr><td>Energia, Água, Internet</td><td class="text-right">8.500</td></tr>
+                                <tr><td>Sistema WMS (mensalidade)</td><td class="text-right">3.000</td></tr>
+                                <tr><td>Manutenção e Materiais Operacionais</td><td class="text-right">6.300</td></tr>
+                                <tr><td>Seguro Operacional (Mensalizado)</td><td class="text-right">7.500</td></tr>
+                                <tr><td>Marketing, Contabilidade, Adm.</td><td class="text-right">10.000</td></tr>
+                                <tr class="font-bold bg-gray-50">
+                                    <td>CUSTO OPERACIONAL TOTAL:</td>
+                                    <td class="text-right">R$ 72.740</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projeção de Receitas e Viabilidade -->
+            <div class="mt-12 bg-white p-8 rounded-lg card-shadow border-t-4 border-green-500">
+                <h3 class="text-2xl font-semibold text-green-700 mb-4">C) Projeção de Receitas e Viabilidade (Armazém)</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Receitas -->
+                    <div>
+                        <h4 class="font-bold mb-2">RECEITA MENSAL MÉDIA (20 Clientes Iniciais)</h4>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1 text-sm">
+                            <li>Posições Pallet Ocupadas (350 posições): R$ 63.000</li>
+                            <li>Movimentação (800 pallets): R$ 20.000</li>
+                            <li>Armazenagem Cargas DG (40 posições): R$ 14.000</li>
+                            <li>Serviços Agregados: R$ 18.000</li>
+                        </ul>
+                        <p class="text-xl font-extrabold mt-4 text-green-700">RECEITA MENSAL TOTAL: R$ 115.000</p>
+                    </div>
+
+                    <!-- Viabilidade -->
+                    <div>
+                        <h4 class="font-bold mb-2">RESULTADO OPERACIONAL PROJETADO (EBITDA)</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><span class="font-bold">ANO 1:</span> Receita R$ 1.380.000 | Custos R$ 872.880 | <span class="text-lg text-green-600 font-bold">EBITDA R$ 507.120 (37%)</span></p>
+                            <p><span class="font-bold">ANO 2:</span> Receita R$ 1.740.000 | Custos R$ 945.000 | <span class="text-lg text-green-600 font-bold">EBITDA R$ 795.000 (46%)</span></p>
+                        </div>
+                        <p class="text-xl font-extrabold mt-4 text-gray-900">PAYBACK ESTIMADO: 3,5 a 4 anos</p>
+                        <p class="text-sm font-semibold mt-1">TIR Projetada (10 anos): 26% | ROI (5 anos): 168%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Fase 2: Courier Nacional -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title text-3xl mb-10">4. Expansão Estratégica: Courier Nacional - Fase 2 (Ano 3)</h2>
+
+            <!-- Investimento Adicional -->
+            <div class="bg-white p-6 rounded-lg card-shadow mb-8">
+                <h3 class="text-2xl font-semibold text-red-700 mb-4">Investimento Adicional FASE 2</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <ul class="space-y-2 text-sm">
+                        <li class="font-bold">A) Frota Própria: R$ 931.500</li>
+                        <li class="ml-4">2 Vans Sprinter, 2 VUCs 3/4, 3 Motocicletas + Rastreamento.</li>
+                        <li class="font-bold">B) Tecnologia e Sistemas: R$ 315.000</li>
+                        <li class="ml-4">Plataforma TMS, App Mobile (Motoristas/Clientes), Integração API.</li>
+                    </ul>
+                    <ul class="space-y-2 text-sm">
+                        <li class="font-bold">C) Expansão Operacional: R$ 320.000</li>
+                        <li class="ml-4">Adequação Área Triagem, Esteiras, Marketing de Lançamento.</li>
+                        <li class="font-bold">D) Capital de Giro Adicional (6 meses): R$ 420.000</li>
+                        <li class="ml-4">Suporte à folha e custos variáveis da nova operação.</li>
+                    </ul>
+                </div>
+                <div class="p-4 mt-4 bg-red-100 rounded-lg">
+                    <p class="text-xl font-extrabold text-red-700">TOTAL INVESTIMENTO FASE 2: R$ 1.986.500</p>
+                </div>
+            </div>
+
+            <!-- Projeções Finais Consolidadas -->
+            <div class="mt-12 bg-white p-8 rounded-lg card-shadow border-t-4 border-green-500">
+                <h3 class="text-2xl font-semibold text-green-700 mb-4">Projeções Consolidadas (Armazém + Courier) - Ano 3</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <p class="text-xl font-extrabold text-gray-900">R$ 3.996.600</p>
+                        <p class="text-sm text-gray-500">RECEITA TOTAL ANUAL</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-extrabold text-gray-900">R$ 2.570.880</p>
+                        <p class="text-sm text-gray-500">CUSTO OPERACIONAL ANUAL</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-extrabold text-green-700">R$ 1.425.720</p>
+                        <p class="text-sm text-gray-500">EBITDA PROJETADO (36% Margem)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Cronograma e Riscos -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title text-3xl mb-10">5. Cronograma de Implantação (36 Meses)</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="p-4 bg-white rounded-lg card-shadow border-t-4 border-blue-500">
+                    <p class="font-bold">MESES 1-3</p>
+                    <p class="text-sm text-gray-600">Planejamento e Viabilidade. Negociação, Captação de Recursos, Aprovações.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg card-shadow border-t-4 border-blue-500">
+                    <p class="font-bold">MESES 4-12</p>
+                    <p class="text-sm text-gray-600">Construção Civil. Obra, Instalações DG/Incêndio, Implementação WMS.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg card-shadow border-t-4 border-blue-500">
+                    <p class="font-bold">MESES 13-15</p>
+                    <p class="text-sm text-gray-600">Pré-Operação. Contratação e Treinamento, Testes Operacionais, Homologação DG.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg card-shadow border-t-4 border-blue-500">
+                    <p class="font-bold">MESES 16-24</p>
+                    <p class="text-sm text-gray-600">Operação Fase 1. Consolidação Armazém Geral, Otimização e Expansão Comercial.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg card-shadow border-t-4 border-blue-500">
+                    <p class="font-bold">MESES 25-36</p>
+                    <p class="text-sm text-gray-600">Lançamento Courier. Aquisição Frota, Implementação TMS, Início Operação Courier Nacional.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-12 mb-4">Análise de Riscos e Mitigações</h3>
+            <div class="space-y-3 text-sm text-gray-700 border p-4 rounded-lg">
+                <p><span class="font-bold text-red-500">Risco: Atraso Licenças DG:</span> <span class="ml-2">Mitigação: Iniciar processos 6 meses antes com consultoria especializada.</span></p>
+                <p><span class="font-bold text-red-500">Risco: Aumento Custos:</span> <span class="ml-2">Mitigação: Contingência de 15% e Contratos de Preço Fechado.</span></p>
+                <p><span class="font-bold text-red-500">Risco: Inadimplência:</span> <span class="ml-2">Mitigação: Política de crédito rigorosa e Seguro de Recebíveis.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer com Conclusão e Próximos Passos -->
+    <footer class="bg-gray-900 text-white py-10 mt-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <h3 class="text-3xl font-extrabold mb-4 text-[color:var(--secondary)]">Conclusão: Oportunidade Estratégica Única</h3>
+            <p class="mb-6 opacity-80 text-lg">
+                Este projeto é a chave para consolidar e expandir nossa atuação em SJC, unindo a expertise em agenciamento com a infraestrutura física. A integração Armazém + Courier garante **diferenciação, escalabilidade e um Retorno sobre o Investimento atrativo.**
+            </p>
+            <h4 class="text-xl font-semibold mt-8 mb-4">PRÓXIMOS PASSOS IMEDIATOS (30 DIAS):</h4>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
+                <span class="p-2 bg-white text-gray-900 rounded-full">Apresentação Formal ao Thiago</span>
+                <span class="p-2 bg-white text-gray-900 rounded-full">Alinhar Premissas e Modelo Societário</span>
+                <span class="p-2 bg-white text-gray-900 rounded-full">Contratar Consultoria Financeira para Validação</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
